@@ -1,5 +1,6 @@
 import { Box, Button, Divider, Paper, Typography } from '@mui/material'
 import React from 'react'
+import { Link } from 'react-router'
 
 export default function CartSummary({total}) {
   return (
@@ -16,8 +17,9 @@ export default function CartSummary({total}) {
         </Typography>
 
         </Box>
-        <Button variant='contained' fullWidth>
-            checkout
+        <Button variant='contained' fullWidth   component={Link}
+  to="/checkout">
+            Proceed to Checkout
         </Button>
     </Paper>
   )

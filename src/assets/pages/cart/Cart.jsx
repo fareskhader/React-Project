@@ -15,11 +15,25 @@ import CartItem from "./CartItem";
 import CartSummary from "../../../components/cart/CartSummary";
 import { toast } from "react-toastify";
 import UseClearCart from "../../../hooks/UseClearCart";
+import { useTranslation } from "react-i18next";
 
 export default function Cart() {
   const token = useAuthStore((state) => state.token);
   const { isPending, data, isError } = UseCart();
   const { mutate: clearCart, isPending: isRemoving } = UseClearCart();
+  const {t} = useTranslation();
+
+   if (!token) {
+    return (
+      <Box sx={{ textAlign: "center", py: 10 }}>
+        <Typography sx={{color: "error.main"}} variant="h4">{t('nav.pleaselogin')}</Typography>
+        <Button component={Link} to="/login">
+          {t('nav.login')}
+        </Button>
+      </Box>
+    );
+  }
+
   if (isPending) {
     return <CircularProgress />;
   }
@@ -27,16 +41,7 @@ export default function Cart() {
     return <Alert severity="error">failed to load cart items</Alert>;
   }
 
-  if (!token) {
-    return (
-      <Box sx={{ textAlign: "center", py: 10 }}>
-        <Typography variant="h2">Please login to view your Cart</Typography>
-        <Button component={Link} to="/login">
-          Login
-        </Button>
-      </Box>
-    );
-  }
+ 
 
   if (data.items.length == 0) {
     return (
@@ -80,7 +85,9 @@ export default function Cart() {
         <Box sx={{ bgcolor: "green" }}>
           <CartSummary total={data.cartTotal} />
         </Box>
+        
       </Box>
+
     </>
   );
 }

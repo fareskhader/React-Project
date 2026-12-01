@@ -59,6 +59,9 @@ export default function Navbar() {
                 <Button component={Link} onClick={Logout}>
                   {t('nav.logout')}
                 </Button>
+                <Button component={Link} to="/cart">
+                  {t('nav.cart')}
+                </Button>
               </>
             ) : (
               <>
@@ -72,9 +75,7 @@ export default function Navbar() {
                  
               </>
             )}
-            <Button component={Link} to="/cart">
-                  {t('nav.cart')}
-                </Button>
+            
           </Box>
           <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'flex-end' }}>
             <Tooltip title={mode === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}>

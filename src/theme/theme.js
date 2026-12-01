@@ -8,6 +8,7 @@ const lightPalette = {
   background: { default: "#F6F3F2", paper: "#FFFFFF" },
   surface: { main: "#F6F3F2" },
   PastelMintGreen: { main: "#ACEDDA" },
+  
 };
 
 const darkPalette = {

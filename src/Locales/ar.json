@@ -6,7 +6,8 @@
     "login": "تسجيل الدخول",
     "logout": "تسجيل الخروج",
     "register": "إنشاء حساب",
-    "switchLanguage": "English"
+    "switchLanguage": "English",
+    "pleaselogin": "يرجى تسجيل الدخول للوصول إلى هذه الصفحة"
   },
   "home": {
     "categories": "التصنيفات",

@@ -6,7 +6,8 @@
         "login": "Login",
         "logout": "Logout",
         "register": "Register",
-        "switchLanguage": "العربية"
+        "switchLanguage": "العربية",
+        "pleaselogin": "Please login to access this page"
 
     },
     "home": {

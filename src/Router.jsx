@@ -8,25 +8,34 @@ import ResetPassword from "./assets/pages/resetPassword/ResetPassword";
 import SetNewPassword from "./assets/pages/setNewpassword/SetNewPassword";
 import ProductDetails from "./assets/pages/productDetails/ProductDetails"
 import Cart from "./assets/pages/cart/Cart";
+import ProtectedRouter from "./ProtectedRouter";
+import Checkout from "./assets/pages/checkout/Checkout";
 const router=createBrowserRouter([
     {
         path:'/',
         element:<MainLayout/>,
         children:[
-            {
-            index:true,
-            element:
-                <Home/>
-            
-            },
+          
             {
                 path:'/productDetails/:id',
                 element:<ProductDetails/>
             },
              {
-                path:'/cart',
-                element:<Cart/>
-            },
+                element:<ProtectedRouter/>,
+                children:[
+                    {
+                        path:'/cart',
+                        element:<Cart/>,   
+                    },
+                {
+                 index:true,
+                 element:<Home/>
+                },{
+                 path:'/checkout',
+                 element:<Checkout/>
+                },
+                ]
+             }
             
     ]
     },
