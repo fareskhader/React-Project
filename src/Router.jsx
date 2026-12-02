@@ -10,6 +10,9 @@ import ProductDetails from "./assets/pages/productDetails/ProductDetails"
 import Cart from "./assets/pages/cart/Cart";
 import ProtectedRouter from "./ProtectedRouter";
 import Checkout from "./assets/pages/checkout/Checkout";
+import ProfileLayout from "./assets/pages/profile/ProfileLayout";
+import ProfileInfo from "./assets/pages/profile/ProfileInfo";
+import ProfileOrders from "./assets/pages/profile/ProfileOrders";
 const router=createBrowserRouter([
     {
         path:'/',
@@ -30,9 +33,24 @@ const router=createBrowserRouter([
                 {
                  index:true,
                  element:<Home/>
-                },{
+                },
+                {
                  path:'/checkout',
                  element:<Checkout/>
+                },
+                  {
+                 path:'/profile',
+                 element:<ProfileLayout/>,
+                 children:[
+                    {
+                        index:true,
+                        element:<ProfileInfo/>  
+                    },
+                    {
+                        path:'orders',
+                        element:<ProfileOrders/>  
+                    }
+                 ]
                 },
                 ]
              }

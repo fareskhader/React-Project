@@ -20,8 +20,11 @@ import CartSummary from "../../../components/cart/CartSummary";
 import { Link } from "react-router";
 import UseClearCart from "../../../hooks/UseClearCart";
 import UseCheckOut from "../../../hooks/UseCheckOut";
+import { toast } from "react-toastify";
 
 export default function Checkout() {
+    const { mutate: clearCart } = UseClearCart(); 
+
   const { data, isPending, isError } = UseCart();
   const [paymentMethod, setPaymentMethod] = useState("Visa");
  const {mutate: checkout, isPending: isCheckingOut }=UseCheckOut();   
@@ -32,12 +35,14 @@ export default function Checkout() {
       if (paymentMethod === "Visa") {
         if (data.success && data.url) {
           window.location.href = data.url;
+          toast.success("Redirecting to Visa payment page...");
         }
         return;
       }
 
       if (paymentMethod === "Cash" && data.success) {
-        UseClearCart();
+        clearCart();
+        toast.success("Order placed successfully!");
       }
     },
         onError: (error) => {
@@ -49,7 +54,7 @@ export default function Checkout() {
     return <CircularProgress />;
   }
   if (isError) {
-    return <Alert severity="error">failed to load cart items</Alert>;
+    return <Alert severity="error">checkout failed</Alert>;
   }
   console.log("data : ", data);
   console.log("faressssssssss");
@@ -112,8 +117,12 @@ export default function Checkout() {
         }} />} label="Visa" />
   </RadioGroup>
 </FormControl>
-       <Button onClick={handleCheckout} sx={{ mt: 2 ,color:"black", bgcolor: "white",hover: { bgcolor: "lightgray" },  }} variant="contained">
-        Place Order
+       <Button onClick={handleCheckout} sx={{ mt: 2 ,color:"black", bgcolor: "white","&:hover": { bgcolor: "lightgray" }  }} variant="contained">
+        {isCheckingOut ? (
+          <CircularProgress size={24} />
+        ) : (
+          "Place Order"
+        ) }
        </Button>
 
         </Box>
