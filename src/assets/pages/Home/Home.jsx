@@ -13,7 +13,6 @@ export default function Home() {
    useEffect(() => {
    setTimeout(() => setShowAlert(false), 3000); 
 }, []);
-
   return (
     < >
     {Token?showAlert && <Alert severity="success">Welcome Back !</Alert>:null}

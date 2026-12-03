@@ -11,33 +11,52 @@ import {
   Button,
   Divider,
   Alert,
-  Chip
+  Chip,
+  Pagination
 } from "@mui/material";
 import UseProducts from '../../hooks/UseProducts'
 import PrductItem from './PrductItem'
 import { useTranslation } from 'react-i18next';
+import ProductSort from './ProductSort';
 export default function Products() {
+  const [filters, setFilters] = useState({ sortBy: 'price', ascending: true, page: 1, limit: 3});
 
-    const {data,isPending,isError}=UseProducts();
+    const {data:productsResponse,isPending,isError}=UseProducts(filters);
     const {t} = useTranslation();
     
       if(isPending) return <CircularProgress/>
       if(isError) return <Alert severity="error">{t('home.loadproductserror')}</Alert>
-      console.log(data)
+      console.log(productsResponse)
+
   return (
     <Box>
+      <ProductSort filters={filters} setFilters={setFilters} />
             <Typography variant='h5' component={'h2'} sx={{mb:2}}>{t('home.products')}</Typography>
+            <Box sx={{display:'flex',flexDirection:'column',alignItems:'center'}}>
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',
                 sm:'repeat(2,1fr)',
-                md:'repeat(4,1fr)'
+                md:'repeat(3,1fr)'
             },gap:2}}>
-    
-            {data.map((product)=>(
-                <PrductItem product={product} />
-            ))}
+                
+            {productsResponse.length === 0 ? (
+      <Typography>No products found in this page</Typography>
+    ) : (
+      productsResponse.map((product) => (
+        <PrductItem key={product.id} product={product} />
+      ))
+    )}  
+           
                         </Box>
-    
+                         <Pagination count={3} page={filters.page} onChange={(e,v)=>{
+              setFilters((prev)=>({
+                ...prev,
+                page:v
+              }))
+            }} 
+            sx={{mt:3,display:'flex',justifyContent:'center',alignItems:'center'}}
+            />
+    </Box>
         </Box>
   )
 }

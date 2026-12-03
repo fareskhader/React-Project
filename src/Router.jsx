@@ -13,6 +13,7 @@ import Checkout from "./assets/pages/checkout/Checkout";
 import ProfileLayout from "./assets/pages/profile/ProfileLayout";
 import ProfileInfo from "./assets/pages/profile/ProfileInfo";
 import ProfileOrders from "./assets/pages/profile/ProfileOrders";
+import ProductByCategory from "./assets/pages/ProductByCategory/ProductByCategory";
 const router=createBrowserRouter([
     {
         path:'/',
@@ -22,6 +23,10 @@ const router=createBrowserRouter([
             {
                 path:'/productDetails/:id',
                 element:<ProductDetails/>
+            },
+            {
+                path:'/products/category/:categoryId',
+                element:<ProductByCategory/>
             },
              {
                 element:<ProtectedRouter/>,

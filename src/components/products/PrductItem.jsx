@@ -24,7 +24,7 @@ function PrductItem({product}) {
                 <Typography>
                     {product.name}
                 </Typography>
-                <Rating value={product.Rating} readOnly >
+                <Rating value={product.rating} readOnly >
                 
                 </Rating>
                  <Typography variant='h6' >
