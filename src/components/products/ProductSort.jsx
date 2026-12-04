@@ -5,21 +5,40 @@ import MenuItem from '@mui/material/MenuItem';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
+import { Box, InputAdornment, OutlinedInput, TextField, Typography } from '@mui/material';
+import { useState,useEffect } from 'react';
 
 
 export default function ProductSort({ filters, setFilters }) {
     const id = React.useId();
+const outlinedAmountId = React.useId();
+const outlinedMaxId = React.useId();
+    const [localmin,setlocalMin]= useState(filters.minPrice ?? "");
+    const [localmax,setlocalMax]=useState(filters.maxPrice ?? "")
 
-
-   const handleChange = (e)=>{
+   const handleSortingChange = (e)=>{
     setFilters((prevFilters) => ({
         ...prevFilters,
         [e.target.name]: e.target.value,
     }))
    }
+   
+     useEffect(
+      ()=>{
+        const timer = setTimeout(()=>{
+          setFilters(prev=>({
+            ...prev,
+            minPrice:localmin,
+            maxPrice:localmax
+          }))
+        },500);
+        return ()=>clearTimeout(timer);
+      },[localmin,localmax]
+     )
 
+    
   return (
-     <div>
+     <Box sx={{display:'flex'}}>
       <FormControl sx={{ m: 1, minWidth: 120 }}>
         <InputLabel id={`${id}-label`}>Sort by</InputLabel>
         <Select
@@ -28,18 +47,66 @@ export default function ProductSort({ filters, setFilters }) {
           id={id}
           name="sortBy"
         value={filters.sortBy}
+        
         label="Sort by"
-          onChange={handleChange}
+          onChange={handleSortingChange}
         >
-          <MenuItem value="">
-            <em>None</em>
-          </MenuItem>
           <MenuItem value="name">Name</MenuItem>
           <MenuItem value="price">Price</MenuItem>
           <MenuItem value="rating">Rating</MenuItem>
+
         </Select>
        
       </FormControl>
-    </div>
+
+      <FormControl sx={{ m: 1, minWidth: 120 }}>
+        <InputLabel id={`${id}-label`}>Order</InputLabel>
+        <Select
+          aria-describedby={`${id}-helper-text`}
+          labelId={`${id}-label`}
+          id={id}
+          name="ascending"
+          value={filters.ascending}
+          label="Order"
+          onChange={handleSortingChange}
+        >
+      <MenuItem value={true}>Ascending</MenuItem>
+    <MenuItem value={false}>Descending</MenuItem>
+
+        </Select>
+       
+      </FormControl>
+
+      <Box sx={{display:'flex',alignItems:'center'}}>
+    <FormControl sx={{ m: 1, width: '120px' }}>
+            <InputLabel htmlFor={`${outlinedAmountId}-input`}>MinPrice</InputLabel>
+            <OutlinedInput
+            placeholder='0'
+            name='minPrice'
+            value={localmin}
+            onChange={(e)=>setlocalMin(e.target.value)}
+            type='number'
+              id={`${outlinedAmountId}-input`}
+              startAdornment={<InputAdornment position="start">$</InputAdornment>}
+              label="Amount"
+            />
+            
+          </FormControl>
+          <Typography>-</Typography>
+          <FormControl sx={{ m: 1, width: '120px' }}>
+            <InputLabel htmlFor={`${outlinedMaxId}-input`}>MaxPrice</InputLabel>
+            <OutlinedInput
+            name='maxPrice'
+            value={localmax}
+            onChange={(e)=>setlocalMax(e.target.value)}
+            type='number'
+              id={`${outlinedMaxId}-input`}
+              startAdornment={<InputAdornment position="start">$</InputAdornment>}
+              label="MaxPrice"
+            />
+            
+          </FormControl>
+      </Box>
+    </Box>
   )
 }

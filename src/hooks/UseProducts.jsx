@@ -11,7 +11,6 @@ import {getProductParams} from '../utils/ProductParams';
     });
     console.log("Full API response:", response.data);
 
-
         return response.data.response.data
     }
 

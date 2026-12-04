@@ -4,7 +4,7 @@ export const getProductParams=(
         limit=3,
         sortBy='price',
         ascending=true,
-        minPrice,
+        minPrice =0,
         maxPrice,
     }={}
 )=>{

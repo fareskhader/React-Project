@@ -30,8 +30,9 @@ export default function Products() {
 
   return (
     <Box>
+        <Typography variant='h5' component={'h2'} sx={{mb:2}}>{t('home.products')}</Typography>
+
       <ProductSort filters={filters} setFilters={setFilters} />
-            <Typography variant='h5' component={'h2'} sx={{mb:2}}>{t('home.products')}</Typography>
             <Box sx={{display:'flex',flexDirection:'column',alignItems:'center'}}>
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',

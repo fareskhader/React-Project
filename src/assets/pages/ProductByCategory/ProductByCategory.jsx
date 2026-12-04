@@ -19,6 +19,7 @@ if (isFilteredError) return <Alert severity="error">Failed to load filtered prod
 console.log("Current filters:", filters);
   return (
      <Box>
+       <ProductSort filters={filters} setFilters={setfilters} />
             <Typography variant='h5' component={'h2'} sx={{mb:2}}>{t('home.products')}</Typography>
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',
