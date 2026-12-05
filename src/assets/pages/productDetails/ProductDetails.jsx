@@ -17,16 +17,17 @@ import {
   Rating
 } from "@mui/material";
 import MainLayout from '../../../layouts/MainLayout';
-import ReviewItem from '../../../components/ReviewItem'; 
+import ReviewItem from '../../../components/review/ReviewItem'; 
 import UseAddToCart from '../../../hooks/UseAddToCart';
 import { useAuthStore } from '../../../store/useAuthStore';
 import { useNavigate } from 'react-router'
-import { toast, Slide } from 'react-toastify';export default function ProductDetails() {
+import { toast, Slide } from 'react-toastify';import AddReview from '../../../components/review/AddReview';
+export default function ProductDetails() {
     const token = useAuthStore((state)=>state.token)
     const {id} =useParams();
     const {mutate:addToCart,isPending:addToCartPending} = UseAddToCart()
     const {data,isPending,isError} = UseProductDetails(id)
-    
+    console.log("datatat : ",data)
 
             const navigate = useNavigate();
 
@@ -35,7 +36,7 @@ import { toast, Slide } from 'react-toastify';export default function ProductDet
       if(isError) return <Alert severity="error">faliled to load product</Alert>
 
             const inStock = data.quantity > 0;
-
+    
     const handleAddToCart = ()=>{
         if(!token){
             navigate('/login');
@@ -109,6 +110,7 @@ transition: Slide,
         })}
     
     </Box>
+    <AddReview productId={id}/>
     </>
   )
 }

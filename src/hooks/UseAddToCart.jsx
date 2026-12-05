@@ -12,7 +12,7 @@ export default function UseAddToCart() {
     const queryClient = useQueryClient();
     const addToCart = async(productId)=>{
 
-        const response=await AuthAxiosInstance.post('/Carts',{ProductId:productId,Count:1})
+        const response=await AuthAxiosInstance.post('/Carts',{ProductId:productId,Count:1},)
 
        
         return response.data

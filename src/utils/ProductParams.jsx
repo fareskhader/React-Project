@@ -6,6 +6,7 @@ export const getProductParams=(
         ascending=true,
         minPrice =0,
         maxPrice,
+        search
     }={}
 )=>{
     return {
@@ -14,6 +15,7 @@ export const getProductParams=(
         sortBy,
         ascending,
         minPrice,
-        maxPrice
+        maxPrice,
+        search
     }
 }

@@ -13,9 +13,10 @@ export default function ProductSort({ filters, setFilters }) {
     const id = React.useId();
 const outlinedAmountId = React.useId();
 const outlinedMaxId = React.useId();
+const searchId = React.useId();
     const [localmin,setlocalMin]= useState(filters.minPrice ?? "");
     const [localmax,setlocalMax]=useState(filters.maxPrice ?? "")
-
+    const [search,setsearch]=useState(filters.search ?? "" )
    const handleSortingChange = (e)=>{
     setFilters((prevFilters) => ({
         ...prevFilters,
@@ -29,11 +30,23 @@ const outlinedMaxId = React.useId();
           setFilters(prev=>({
             ...prev,
             minPrice:localmin,
-            maxPrice:localmax
+            maxPrice:localmax,
           }))
         },500);
         return ()=>clearTimeout(timer);
       },[localmin,localmax]
+     )
+
+     useEffect(
+      ()=>{
+        const timer2 = setTimeout(() => {
+          setFilters(prev=>({
+            ...prev,
+            search:search
+          }))
+        }, 800);
+        return ()=> clearTimeout(timer2)
+      },[search]
      )
 
     
@@ -47,7 +60,6 @@ const outlinedMaxId = React.useId();
           id={id}
           name="sortBy"
         value={filters.sortBy}
-        
         label="Sort by"
           onChange={handleSortingChange}
         >
@@ -106,7 +118,22 @@ const outlinedMaxId = React.useId();
             />
             
           </FormControl>
+          
       </Box>
+        <FormControl sx={{ m: 1, width: '120px' }}>
+            <InputLabel htmlFor={`${searchId}-input`}>Search</InputLabel>
+            <OutlinedInput
+            name='search'
+            value={search}
+            onChange={(e)=>setsearch(e.target.value)}
+            type='text'
+              id={`${searchId}-input`}
+              startAdornment={<InputAdornment position="start"></InputAdornment>}
+              label="Search"
+              placeholder='Search'
+            />
+            
+          </FormControl>
     </Box>
   )
 }

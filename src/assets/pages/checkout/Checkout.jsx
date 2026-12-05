@@ -41,6 +41,7 @@ export default function Checkout() {
       }
 
       if (paymentMethod === "Cash" && data.success) {
+        
         clearCart();
         toast.success("Order placed successfully!");
       }

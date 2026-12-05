@@ -39,19 +39,15 @@ export default function Login() {
   const navigate =useNavigate();
 
   const onSubmit = async  (data)=>{
-    console.log(data)
-    console.log("fares khader is back")
     try {
       const response=await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login',data)
       setsuccess(true);
       Login(response.data.accessToken)
       navigate('/')
-     console.log(response.data);
     }
      
       
 catch (error) {
-  console.log(error.response?.data)
   setserverError(error.response?.data?.message || "registration failed")
 }
   }
