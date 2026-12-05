@@ -4,7 +4,7 @@ import AuthAxiosInstance from "../api/AuthAxiosInstance";
 export default function UseProfile() {
 const getProfile=async()=>{
     const response = await AuthAxiosInstance.get("Profile");
-    console.log(response.data);
+    console.log("raw  : ", response.data);
     return response.data;
 }
 
