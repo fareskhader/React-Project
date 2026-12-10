@@ -3,7 +3,7 @@ import { UseLanguageStore } from "../store/LanguageStore";
 
 const lightPalette = {
   mode: "light",
-  primary: { main: "#005E53" },
+  primary: { main: "#00796B" },
   text: { primary: "#3E4946" },
   background: { default: "#F6F3F2", paper: "#FFFFFF" },
   surface: { main: "#F6F3F2" },
