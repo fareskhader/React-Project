@@ -19,7 +19,7 @@ import PrductItem from './PrductItem'
 import { useTranslation } from 'react-i18next';
 import ProductSort from './ProductSort';
 export default function Products() {
-  const [filters, setFilters] = useState({ sortBy: 'price', ascending: true, page: 1, limit: 3});
+  const [filters, setFilters] = useState({ sortBy: 'price', ascending: true, page: 1, limit: 8});
 
     const {data:productsResponse,isPending,isError}=UseProducts(filters);
     const {t} = useTranslation();
@@ -29,35 +29,35 @@ export default function Products() {
       console.log(productsResponse)
 
   return (
-    <Box>
-        <Typography variant='h5' component={'h2'} sx={{mb:2}}>{t('home.products')}</Typography>
+           
+    <Box sx={{display:'flex',flexDirection:'column',gap:{xs:2,md:4}}}>
+          <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',gap:1}}>
+            <Typography variant="overline" sx={{color:'primary.main',fontWeight:800}}>CURATED SELECTION</Typography>
+            <Typography sx={{fontWeight:{xs:500,md:700},textAlign:{xs:'center',sm:'left'}}} component="h2" variant="h4">
+            Featured Products
+            </Typography>
+            <Typography sx={{color:'text.secondary'}} variant="body1">
+             Handpicked essentials loved by our design and developer community.
+            </Typography>
+          </Box>
+                <ProductSort filters={filters} setFilters={setFilters} />
 
-      <ProductSort filters={filters} setFilters={setFilters} />
-            <Box sx={{display:'flex',flexDirection:'column',alignItems:'center'}}>
+          
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',
                 sm:'repeat(2,1fr)',
-                md:'repeat(3,1fr)'
+                md:'repeat(4,1fr)'
             },gap:2}}>
-                
-            {productsResponse.length === 0 ? (
+           
+           {productsResponse.length === 0 ? (
       <Typography>No products found in this page</Typography>
     ) : (
       productsResponse.map((product) => (
         <PrductItem key={product.id} product={product} />
       ))
     )}  
-           
                         </Box>
-                         <Pagination count={3} page={filters.page} onChange={(e,v)=>{
-              setFilters((prev)=>({
-                ...prev,
-                page:v
-              }))
-            }} 
-            sx={{mt:3,display:'flex',justifyContent:'center',alignItems:'center'}}
-            />
-    </Box>
+    
         </Box>
   )
 }

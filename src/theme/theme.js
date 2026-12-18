@@ -4,11 +4,15 @@ import { UseLanguageStore } from "../store/LanguageStore";
 const lightPalette = {
   mode: "light",
   primary: { main: "#00796B" },
-  text: { primary: "#3E4946" },
+  text: { primary: "#3E4946", secondary: "#64748B" },
   background: { default: "#F6F3F2", paper: "#FFFFFF" },
   surface: { main: "#F6F3F2" },
   PastelMintGreen: { main: "#ACEDDA" },
-  
+  mint: { main: "#B2DFDB" },
+  mintSoft: { main: "#E0F2F1" },
+  slateSoft: { main: "#F8FAFC" },
+  tealDark: { main: "#00796B" },
+  gray: { main: "#1E293B" },
 };
 
 const darkPalette = {
@@ -18,11 +22,14 @@ const darkPalette = {
   background: { default: "#0F1514", paper: "#182120" },
   surface: { main: "#212B2A" },
   PastelMintGreen: { main: "#1F4F47" },
+  mint: { main: "#1F4F47" },
+  mintSoft: { main: "#173A36" },
+  slateSoft: { main: "#131A19" },
+  tealDark: { main: "#4FD1BE" },
+  gray: { main: "#94A3B8" },
   divider: "#2E3A38",
   error: { main: "#FFB4AB" },
 };
-
-
 export const getTheme = (mode, language) =>
   createTheme({
     palette: mode === "light" ? lightPalette : darkPalette,
