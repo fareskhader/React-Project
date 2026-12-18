@@ -19,7 +19,7 @@ import PrductItem from './PrductItem'
 import { useTranslation } from 'react-i18next';
 import ProductSort from './ProductSort';
 export default function Products() {
-  const [filters, setFilters] = useState({ sortBy: 'price', ascending: true, page: 1, limit: 8});
+  const [filters, setFilters] = useState({ sortBy: 'price', ascending: true, page: 1, limit: 6});
 
     const {data:productsResponse,isPending,isError}=UseProducts(filters);
     const {t} = useTranslation();
@@ -46,7 +46,7 @@ export default function Products() {
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',
                 sm:'repeat(2,1fr)',
-                md:'repeat(4,1fr)'
+                md:'repeat(3,1fr)'
             },gap:2}}>
            
            {productsResponse.length === 0 ? (
