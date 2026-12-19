@@ -23,7 +23,7 @@ const handleSubmit = (event) => {
 
 
   return (
-     <Box component="form" onSubmit={handleSubmit} sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
+     <Box component="form" onSubmit={handleSubmit} sx={{display:'flex',flexDirection:'column',alignItems:{xs:'center',md:'start'},ml:2,justifyContent:'center'}}>
       <Box sx={{display:'flex'}}>
       <Typography component="legend" sx={{color:'primary.main',fontWeight:'800'}}>Rate This Product : </Typography>
       <Rating

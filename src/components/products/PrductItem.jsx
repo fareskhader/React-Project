@@ -58,7 +58,7 @@ function PrductItem({product}) {
             component="img"
             image={product.image}
             alt={product.name}
-            sx={{ height: 250, objectFit: "cover" }}
+            sx={{ height: 250, objectFit: "cover",objectPosition:'top' }}
           />
           {product.price < 300 && (
             <Chip
