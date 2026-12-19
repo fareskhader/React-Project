@@ -77,7 +77,7 @@ function PrductItem({product}) {
           )}
         </Box>
           
-        <CardContent sx={{  pb: 1, }}>
+        <CardContent sx={{  pb: 1 }}>
                   <Typography variant="overline" sx={{color:'primary.main',fontWeight:800}}>{product.brandName}</Typography>
           <Typography variant="h6" sx={{height:'30px',display:'flex',alignItems:'center', fontWeight: 800,py:2 }}>
             {product.name}

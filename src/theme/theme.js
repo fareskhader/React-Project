@@ -13,6 +13,7 @@ const lightPalette = {
   slateSoft: { main: "#F8FAFC" },
   tealDark: { main: "#00796B" },
   gray: { main: "#1E293B" },
+  warmGray: { main: "#CFC8C4" },
 };
 
 const darkPalette = {

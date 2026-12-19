@@ -9,6 +9,7 @@ import { useAuthStore } from '../../../store/useAuthStore';
 import { useState, useEffect } from "react";
 import HeroSection from '../../../components/Home/HeroSection/HeroSection';
 import FeatureSection from '../../../components/Home/FeatureSection/FeatureSection';
+import ReviewsSection from '../../../components/Home/Reviews/ReviewsSection';
 export default function Home() {
    const [showAlert, setShowAlert] = useState(true);
   const Token = useAuthStore((state)=>state.token)
@@ -17,12 +18,12 @@ export default function Home() {
 }, []);
   return (
      <Box sx={{bgcolor:'background.paper',display:'flex',flexDirection:'column',alignItems:'center',gap:{xs:6,md:12}}}>
-    {Token?showAlert && <Alert severity="success">Welcome Back !</Alert>:null}
       <HeroSection/>
       <Container sx={{display:'flex',flexDirection:'column',gap:{xs:3,md:12}}}>
       <FeatureSection/>
       <Categories />
       <Products/>
+      <ReviewsSection/>
     </Container>
  
    </Box>
