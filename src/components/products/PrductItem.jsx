@@ -84,8 +84,7 @@ function PrductItem({product}) {
           </Typography>
 
           <Box sx={{ display: "flex" }}>
-            <Rating value={product.rate} precision={0.1} size="small" readOnly />
-           
+                       
           </Box>
 
           <Typography variant="h6" sx={{ fontWeight: 800 }}>

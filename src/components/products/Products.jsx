@@ -40,9 +40,7 @@ export default function Products() {
              Handpicked essentials loved by our design and developer community.
             </Typography>
           </Box>
-                <ProductSort filters={filters} setFilters={setFilters} />
-
-          
+            <ProductSort filters={filters} setFilters={setFilters} />        
             <Box sx={{display:'grid',gridTemplateColumns:{
                 xs:'repeat(1,1fr)',
                 sm:'repeat(2,1fr)',

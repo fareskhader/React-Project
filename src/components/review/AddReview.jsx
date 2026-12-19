@@ -24,15 +24,19 @@ const handleSubmit = (event) => {
 
   return (
      <Box component="form" onSubmit={handleSubmit} sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
-      <Typography component="legend">Rate This Product</Typography>
+      <Box sx={{display:'flex'}}>
+      <Typography component="legend" sx={{color:'primary.main',fontWeight:'800'}}>Rate This Product : </Typography>
       <Rating
+      sx={{color:'primary.main'}}
         name="simple-controlled"
         value={rating}
         onChange={(event, rating) => {
           setrating(rating);
+          
         }}
         
       />
+      </Box>
       <TextField
        sx={{border:1,width:'80%',borderRadius:1 }}
         placeholder='Ex : this is a good Product' 
