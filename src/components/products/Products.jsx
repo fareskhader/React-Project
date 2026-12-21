@@ -23,10 +23,10 @@ export default function Products() {
 
     const {data:productsResponse,isPending,isError}=UseProducts(filters);
     const {t} = useTranslation();
+    console.log("productresponse : ", productsResponse)
     
       if(isPending) return <CircularProgress/>
       if(isError) return <Alert severity="error">{t('home.loadproductserror')}</Alert>
-      console.log(productsResponse)
 
   return (
            
@@ -55,6 +55,14 @@ export default function Products() {
       ))
     )}  
                         </Box>
+                        <Pagination
+  count={10}
+  page={filters.page}
+  variant='outlined'
+  onChange={(e, value) => setFilters((prev) => ({ ...prev, page: value }))}
+  color="primary"
+  sx={{ alignSelf: "center" }}
+/>
     
         </Box>
   )
